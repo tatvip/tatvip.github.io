@@ -481,6 +481,24 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
 .svc-card h3{margin:0;font-size:15px;line-height:1.6}
 .svc-go{margin:0;flex:0 0 auto;padding:7px 13px;font-size:12px}
 @media(min-width:700px){.svc-card .svc-thumb{flex-basis:104px}.svc-card h3{font-size:16px}}
+
+/* ---------- الأساسيات واللوجو ---------- */
+.logo{height:42px;width:auto;display:block}
+.ess-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.occ-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+@media(min-width:700px){.occ-grid{grid-template-columns:repeat(3,1fr)}}
+.ess{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  padding:14px 6px;min-height:96px;border-radius:16px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-family:var(--sans);font-size:11.5px;
+  font-weight:700;line-height:1.45;text-align:center;cursor:pointer;
+  transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.ess:hover,.ess:focus-visible{border-color:var(--line-2);background:rgba(235,217,180,.09);transform:translateY(-1px)}
+.ess svg{width:26px;height:26px;color:var(--champ);flex:0 0 auto}
+@media(min-width:700px){.ess{font-size:13px;min-height:108px}.ess svg{width:30px;height:30px}}
+.mini-note{margin-top:14px;text-align:center;font-size:13px;color:var(--muted)}
+.gal-link{display:block;cursor:pointer}
+.wiz-wa{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--champ);
+  text-decoration:underline;text-underline-offset:3px}
 </style>
 <script>if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("motion");</script>
 </head>
@@ -488,15 +506,19 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand ltr" href="#top" aria-label="تي أي تي لتنظيم الحفلات">TAT<small>لتنظيم الحفلات</small></a>
+    <a class="brand ltr" href="#top" aria-label="تي أي تي لتنظيم الحفلات">
+      <!-- اللوجو: حط ملف اللوجو باسم images/logo.png وبيظهر هون تلقائياً بدل الاسم -->
+      <img class="logo" id="brandLogo" src="images/logo.png" alt="TAT" hidden>
+      <span class="brand-txt">TAT<small>لتنظيم الحفلات</small></span>
+    </a>
     <nav class="nav" aria-label="أقسام الموقع">
       <a href="#services">خدماتنا</a>
       <a href="#work">أعمالنا</a>
-      <a href="#packages">الباقات</a>
-      <a href="#book">احجزي</a>
+      <a href="#kosh">كوشات</a>
+      <a href="#book">احجز</a>
       <a href="#contact">تواصل</a>
     </nav>
-    <a class="btn btn-solid" href="#contact" data-wa>احجزي الآن</a>
+    <a class="btn btn-solid" href="#contact" data-wa>احجز الآن</a>
   </div>
 </header>
 
@@ -518,10 +540,34 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
       <p class="sub rise">ديكور وتنسيق، تجهيز عرائس وتوزيعات، ضيافة وتصوير — كل تفاصيل المناسبة بذوق واحد ومن مكان واحد.</p>
       <div class="occ rise"><span>أعراس</span><span>خطوبة</span><span>بيبي شاور</span><span>توزيعات</span></div>
       <div class="cta rise">
-        <a class="btn btn-solid" href="#contact" data-wa>احجزي تاريخك</a>
-        <a class="btn btn-line" href="#packages">شوف الباقات</a>
+        <a class="btn btn-solid" href="#contact" data-wa>احجز تاريخك</a>
+        <a class="btn btn-line" href="#services">شوف الخدمات</a>
       </div>
       <div class="hero-foot rise"><span data-city></span><span>حلب، سوريا</span></div>
+    </div>
+  </section>
+
+  <!-- ============ الأساسيات: أربعة أزرار ============ -->
+  <section class="section essentials" id="essentials">
+    <div class="wrap">
+      <div class="ess-grid">
+        <button type="button" class="ess" data-svc="kosh" data-preset="أعراس">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 5l1.4 2.6L12 9l-1.4-1.4z"/></svg>
+          <span>أعراس وخطوبة</span>
+        </button>
+        <button type="button" class="ess" data-svc="kosh" data-preset="كتب كتاب">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 8h7M8 11.5h5"/></svg>
+          <span>كتب كتاب</span>
+        </button>
+        <button type="button" class="ess" data-svc="baby">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="4"/><path d="M10 12.5c-2.6.8-4 3-4 5.5h12c0-2.5-1.4-4.7-4-5.5"/><path d="M12 5V3"/></svg>
+          <span>بيبي واستقبال مولود</span>
+        </button>
+        <button type="button" class="ess" data-svc="tawzee">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M3.5 12.5h17M12 8.5v12"/><path d="M12 8.5c-1.8 0-3.2-1.2-3.2-2.7C8.8 4.4 10 3.5 11 4c1 .5 1 2.2 1 4.5zM12 8.5c1.8 0 3.2-1.2 3.2-2.7 0-1.4-1.2-2.3-2.2-1.8-1 .5-1 2.2-1 4.5z"/></svg>
+          <span>توزيعات</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -542,94 +588,175 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
       <div class="sec-head reveal">
         <div class="k"><i></i>خدماتنا<i></i></div>
         <h2>كل خدمة لحالها</h2>
-        <p class="sec-sub">اختاري الخدمة، جاوبي ٣ أسئلة سريعة، وبتوصلك عالواتساب جاهزة.</p>
+        <p class="sec-sub">اختر الخدمة، جاوب ٣ أسئلة سريعة، وبيوصلك عالواتساب جاهزة.</p>
       </div>
       <div class="svc reveal">
         <button type="button" class="svc-card" data-svc="kosha">
           <span class="svc-thumb"><img src="images/work/kosha-1.jpg" alt="" loading="lazy"></span><span class="svc-body">
             <h3>كوشة</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
         <button type="button" class="svc-card" data-svc="fruit">
           <span class="svc-thumb"><img src="images/work/fruit-2.jpg" alt="" loading="lazy"></span><span class="svc-body">
             <h3>بوفيه فواكه</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
         <button type="button" class="svc-card" data-svc="sweets">
           <span class="svc-thumb"><img src="images/work/sweets-6.jpg" alt="" loading="lazy"></span><span class="svc-body">
             <h3>بوفيه حلويات</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
         <button type="button" class="svc-card" data-svc="open">
           <span class="svc-body">
             <h3>بوفيه أكل مفتوح</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
         <button type="button" class="svc-card" data-svc="hostess">
           <span class="svc-body">
             <h3>مضيفات بلباس موحد</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
         <button type="button" class="svc-card" data-svc="dj">
           <span class="svc-body">
             <h3>دي جي</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
         <button type="button" class="svc-card" data-svc="phones">
           <span class="svc-body">
             <h3>خدمة قفل مبايلات</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
         <button type="button" class="svc-card" data-svc="dance">
           <span class="svc-body">
             <h3>فرقة رقص</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
         <button type="button" class="svc-card" data-svc="drums">
           <span class="svc-body">
             <h3>طبل</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
         <button type="button" class="svc-card" data-svc="photo">
           <span class="svc-body">
             <h3>تصوير</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
         <button type="button" class="svc-card" data-svc="aqd">
           <span class="svc-thumb"><img src="images/work/aqd-3.jpg" alt="" loading="lazy"></span><span class="svc-body">
             <h3>كتب كتاب</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
         <button type="button" class="svc-card" data-svc="tarof">
           <span class="svc-thumb"><img src="images/work/tarof-1.jpg" alt="" loading="lazy"></span><span class="svc-body">
             <h3>تعارف</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
         <button type="button" class="svc-card" data-svc="khitba">
           <span class="svc-body">
             <h3>خطبة</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
         <button type="button" class="svc-card" data-svc="tashakor">
           <span class="svc-body">
             <h3>تشكر</h3>
-            <span class="svc-go">اختاري<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
+            <span class="svc-go">اختر<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span>
           </span>
         </button>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ كوشات ============ -->
+  <section class="section" id="kosh">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="k"><i></i>كوشات<i></i></div>
+        <h2>الكوشة على حسب مناسبتك</h2>
+        <p class="sec-sub">اختر المناسبة، وجاوب كام سؤال، وبيوصلك التفاصيل والسعر على واتساب.</p>
+      </div>
+      <div class="occ-grid reveal">
+        <button type="button" class="ess" data-svc="kosh" data-preset="أعراس">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/></svg>
+          <span>أعراس</span>
+        </button>
+        <button type="button" class="ess" data-svc="kosh" data-preset="خطوبة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.6-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.4 12 20 12 20z"/></svg>
+          <span>خطوبة</span>
+        </button>
+        <button type="button" class="ess" data-svc="kosh" data-preset="تعارف">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5"/></svg>
+          <span>تعارف</span>
+        </button>
+        <button type="button" class="ess" data-svc="kosh" data-preset="كتب كتاب">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 8h7"/></svg>
+          <span>كتب كتاب</span>
+        </button>
+        <button type="button" class="ess" data-svc="kosh" data-preset="تشكر">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg>
+          <span>تشكر</span>
+        </button>
+        <button type="button" class="ess" data-svc="kosh" data-preset="أخرى">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg>
+          <span>أخرى</span>
+        </button>
+      </div>
+      <p class="mini-note">بدك تسأل عن شي قبل؟ <a class="ink-link" href="#contact" data-wa>تواصل معنا على واتساب</a></p>
+    </div>
+  </section>
+
+  <!-- ============ تنسيق بوفيهات ============ -->
+  <section class="section" id="buffet">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="k"><i></i>تنسيق بوفيهات<i></i></div>
+        <h2>بوفيه يليق بضيوفك</h2>
+        <p class="sec-sub">فواكه، حلويات، أو أكل مفتوح — اختر النوع وجاوب عن المناسبة وعدد الضيوف والتاريخ.</p>
+      </div>
+      <div class="occ-grid reveal">
+        <button type="button" class="ess" data-svc="fruit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="14" r="6"/><path d="M12 8c0-2 1.4-3.5 3.5-4"/></svg>
+          <span>بوفيه فواكه</span>
+        </button>
+        <button type="button" class="ess" data-svc="sweets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18h16M6 18v-4a6 6 0 0 1 12 0v4"/><path d="M12 8V5"/></svg>
+          <span>بوفيه حلويات</span>
+        </button>
+        <button type="button" class="ess" data-svc="open">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h16M6 10a6 6 0 0 1 12 0M5 14h14M7 18h10"/></svg>
+          <span>بوفيه أكل مفتوح</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ استقبال مولود ============ -->
+  <section class="section" id="baby">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="k"><i></i>استقبال مولود<i></i></div>
+        <h2>أحلى استقبال للبيبي</h2>
+        <p class="sec-sub">الزينة بالمشفى أو في البيت، والموديلات على ذوقك.</p>
+      </div>
+      <div class="occ-grid reveal">
+        <button type="button" class="ess" data-svc="baby">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="4"/><path d="M10 12.5c-2.6.8-4 3-4 5.5h12c0-2.5-1.4-4.7-4-5.5"/></svg>
+          <span>ابدأ أسئلة استقبال المولود</span>
+        </button>
+      </div>
+      <p class="mini-note">في موديلات أكتر ما عرضناها هون — <a class="ink-link" href="#contact" data-wa>اطلبها على واتساب</a>.</p>
     </div>
   </section>
 
@@ -639,7 +766,7 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
       <div class="sec-head reveal">
         <div class="k"><i></i>أعمالنا<i></i></div>
         <h2>من مناسبات نظّمناها</h2>
-        <p class="sec-sub">صور حقيقية من شغلنا — اختاري المجموعة اللي بدك تشوفيها.</p>
+        <p class="sec-sub">صور حقيقية من شغلنا — اختر المجموعة اللي بدك تشوفها.</p>
       </div>
       <div class="gal-filter reveal" role="group" aria-label="مجموعات الأعمال">
         <button type="button" class="opt on" data-f="all">الكل</button>
@@ -650,104 +777,58 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
         <button type="button" class="opt" data-f="tarof">تعارف</button>
       </div>
       <div class="gal reveal">
-        <figure data-g="aqd"><img src="images/work/aqd-1.jpg" alt="زاوية عقد قران بلوحات خط عربي مذهّبة وورد أبيض" loading="lazy"></figure>
-        <figure data-g="aqd"><img src="images/work/aqd-2.jpg" alt="زاوية عقد قران مع لوحات أسماء وورد على المسطح" loading="lazy"></figure>
-        <figure data-g="aqd"><img src="images/work/aqd-3.jpg" alt="منصة عقد قران بأقواس بيضاء وكرسي مذهّب وأسماء العروسين" loading="lazy"></figure>
-        <figure data-g="kosha"><img src="images/work/kosha-1.jpg" alt="كوشة بيضاء بستائر وقوس ورد وكرسيين" loading="lazy"></figure>
-        <figure data-g="kosha"><img src="images/work/kosha-2.jpg" alt="كوشة بستائر كريمية وهلال مذهّب وكرسيين" loading="lazy"></figure>
-        <figure data-g="sweets"><img src="images/work/sweets-1.jpg" alt="طاولة حلويات بشرائط سوداء وبيضاء وصواني معجنات" loading="lazy"></figure>
-        <figure data-g="sweets"><img src="images/work/sweets-2.jpg" alt="طاولة حلويات بورد أبيض وشموع وصواني" loading="lazy"></figure>
-        <figure data-g="sweets"><img src="images/work/sweets-3.jpg" alt="طاولة حلويات بمرآة مذهّبة وشمعدان وكيك" loading="lazy"></figure>
-        <figure data-g="sweets"><img src="images/work/sweets-4.jpg" alt="أطباق حلويات ودوناتس وكيك على طاولة بيضاء" loading="lazy"></figure>
-        <figure data-g="sweets"><img src="images/work/sweets-5.jpg" alt="كيك أبيض بتفاصيل ذهبية وحلويات صغيرة" loading="lazy"></figure>
-        <figure data-g="sweets"><img src="images/work/sweets-6.jpg" alt="بوفيه حلويات كامل بستائر دانتيل وكيك ودوناتس" loading="lazy"></figure>
-        <figure data-g="sweets"><img src="images/work/sweets-7.jpg" alt="طاولة حلويات وكيك مع مرآة وخط عربي" loading="lazy"></figure>
-        <figure data-g="fruit"><img src="images/work/fruit-1.jpg" alt="بوفيه فواكه بآناناس وعنب وفواكه موسمية" loading="lazy"></figure>
-        <figure data-g="fruit"><img src="images/work/fruit-2.jpg" alt="تشكيلة فواكه مقطعة وعنب وشمام" loading="lazy"></figure>
-        <figure data-g="fruit"><img src="images/work/fruit-3.jpg" alt="بوفيه فواكه بأبراج عنب على مرآة مذهّبة" loading="lazy"></figure>
-        <figure data-g="fruit"><img src="images/work/fruit-4.jpg" alt="طاولة فواكه وحلويات بمرآة مذهّبة" loading="lazy"></figure>
-        <figure data-g="fruit"><img src="images/work/fruit-5.jpg" alt="بوفيه فواكه واسع مع صواني حلويات" loading="lazy"></figure>
-        <figure data-g="tarof"><img src="images/work/tarof-1.jpg" alt="زاوية أسماء العروسين مع عرض ذهب وورد" loading="lazy"></figure>
-        <figure data-g="tarof"><img src="images/work/tarof-2.jpg" alt="عرض شبكة على حوامل سوداء مع ورد" loading="lazy"></figure>
-        <figure data-g="tarof"><img src="images/work/tarof-3.jpg" alt="أسماء العروسين مذهّبة على الجدار مع بطاقة مباركة" loading="lazy"></figure>
-        <figure data-g="tarof"><img src="images/work/tarof-4.jpg" alt="تفاصيل طاولة الأسماء بأكواب مذهّبة وورد" loading="lazy"></figure>
+        <figure data-g="aqd"><a class="gal-link" href="#" data-cost="زاوية عقد قران بلوحات خط عربي مذهّبة وورد أبيض"><img src="images/work/aqd-1.jpg" alt="زاوية عقد قران بلوحات خط عربي مذهّبة وورد أبيض" loading="lazy"></a></figure>
+        <figure data-g="aqd"><a class="gal-link" href="#" data-cost="زاوية عقد قران مع لوحات أسماء وورد على المسطح"><img src="images/work/aqd-2.jpg" alt="زاوية عقد قران مع لوحات أسماء وورد على المسطح" loading="lazy"></a></figure>
+        <figure data-g="aqd"><a class="gal-link" href="#" data-cost="منصة عقد قران بأقواس بيضاء وكرسي مذهّب وأسماء العروسين"><img src="images/work/aqd-3.jpg" alt="منصة عقد قران بأقواس بيضاء وكرسي مذهّب وأسماء العروسين" loading="lazy"></a></figure>
+        <figure data-g="kosha"><a class="gal-link" href="#" data-cost="كوشة بيضاء بستائر وقوس ورد وكرسيين"><img src="images/work/kosha-1.jpg" alt="كوشة بيضاء بستائر وقوس ورد وكرسيين" loading="lazy"></a></figure>
+        <figure data-g="kosha"><a class="gal-link" href="#" data-cost="كوشة بستائر كريمية وهلال مذهّب وكرسيين"><img src="images/work/kosha-2.jpg" alt="كوشة بستائر كريمية وهلال مذهّب وكرسيين" loading="lazy"></a></figure>
+        <figure data-g="sweets"><a class="gal-link" href="#" data-cost="طاولة حلويات بشرائط سوداء وبيضاء وصواني معجنات"><img src="images/work/sweets-1.jpg" alt="طاولة حلويات بشرائط سوداء وبيضاء وصواني معجنات" loading="lazy"></a></figure>
+        <figure data-g="sweets"><a class="gal-link" href="#" data-cost="طاولة حلويات بورد أبيض وشموع وصواني"><img src="images/work/sweets-2.jpg" alt="طاولة حلويات بورد أبيض وشموع وصواني" loading="lazy"></a></figure>
+        <figure data-g="sweets"><a class="gal-link" href="#" data-cost="طاولة حلويات بمرآة مذهّبة وشمعدان وكيك"><img src="images/work/sweets-3.jpg" alt="طاولة حلويات بمرآة مذهّبة وشمعدان وكيك" loading="lazy"></a></figure>
+        <figure data-g="sweets"><a class="gal-link" href="#" data-cost="أطباق حلويات ودوناتس وكيك على طاولة بيضاء"><img src="images/work/sweets-4.jpg" alt="أطباق حلويات ودوناتس وكيك على طاولة بيضاء" loading="lazy"></a></figure>
+        <figure data-g="sweets"><a class="gal-link" href="#" data-cost="كيك أبيض بتفاصيل ذهبية وحلويات صغيرة"><img src="images/work/sweets-5.jpg" alt="كيك أبيض بتفاصيل ذهبية وحلويات صغيرة" loading="lazy"></a></figure>
+        <figure data-g="sweets"><a class="gal-link" href="#" data-cost="بوفيه حلويات كامل بستائر دانتيل وكيك ودوناتس"><img src="images/work/sweets-6.jpg" alt="بوفيه حلويات كامل بستائر دانتيل وكيك ودوناتس" loading="lazy"></a></figure>
+        <figure data-g="sweets"><a class="gal-link" href="#" data-cost="طاولة حلويات وكيك مع مرآة وخط عربي"><img src="images/work/sweets-7.jpg" alt="طاولة حلويات وكيك مع مرآة وخط عربي" loading="lazy"></a></figure>
+        <figure data-g="fruit"><a class="gal-link" href="#" data-cost="بوفيه فواكه بآناناس وعنب وفواكه موسمية"><img src="images/work/fruit-1.jpg" alt="بوفيه فواكه بآناناس وعنب وفواكه موسمية" loading="lazy"></a></figure>
+        <figure data-g="fruit"><a class="gal-link" href="#" data-cost="تشكيلة فواكه مقطعة وعنب وشمام"><img src="images/work/fruit-2.jpg" alt="تشكيلة فواكه مقطعة وعنب وشمام" loading="lazy"></a></figure>
+        <figure data-g="fruit"><a class="gal-link" href="#" data-cost="بوفيه فواكه بأبراج عنب على مرآة مذهّبة"><img src="images/work/fruit-3.jpg" alt="بوفيه فواكه بأبراج عنب على مرآة مذهّبة" loading="lazy"></a></figure>
+        <figure data-g="fruit"><a class="gal-link" href="#" data-cost="طاولة فواكه وحلويات بمرآة مذهّبة"><img src="images/work/fruit-4.jpg" alt="طاولة فواكه وحلويات بمرآة مذهّبة" loading="lazy"></a></figure>
+        <figure data-g="fruit"><a class="gal-link" href="#" data-cost="بوفيه فواكه واسع مع صواني حلويات"><img src="images/work/fruit-5.jpg" alt="بوفيه فواكه واسع مع صواني حلويات" loading="lazy"></a></figure>
+        <figure data-g="tarof"><a class="gal-link" href="#" data-cost="زاوية أسماء العروسين مع عرض ذهب وورد"><img src="images/work/tarof-1.jpg" alt="زاوية أسماء العروسين مع عرض ذهب وورد" loading="lazy"></a></figure>
+        <figure data-g="tarof"><a class="gal-link" href="#" data-cost="عرض شبكة على حوامل سوداء مع ورد"><img src="images/work/tarof-2.jpg" alt="عرض شبكة على حوامل سوداء مع ورد" loading="lazy"></a></figure>
+        <figure data-g="tarof"><a class="gal-link" href="#" data-cost="أسماء العروسين مذهّبة على الجدار مع بطاقة مباركة"><img src="images/work/tarof-3.jpg" alt="أسماء العروسين مذهّبة على الجدار مع بطاقة مباركة" loading="lazy"></a></figure>
+        <figure data-g="tarof"><a class="gal-link" href="#" data-cost="تفاصيل طاولة الأسماء بأكواب مذهّبة وورد"><img src="images/work/tarof-4.jpg" alt="تفاصيل طاولة الأسماء بأكواب مذهّبة وورد" loading="lazy"></a></figure>
       </div>
     </div>
   </section>
 
-  <!-- ============ الباقات ============ -->
-  <section class="section" id="packages">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="k"><i></i>الباقات<i></i></div>
-        <h2>اختاري مستوى المناسبة</h2>
-        <p class="sec-sub">السعر بيتحدد بعد ما نعرف نوع المناسبة وعدد الضيوف — بدون مفاجآت.</p>
-      </div>
-      <div class="packs">
-        <article class="pack reveal">
-          <div class="kicker">01</div>
-          <h3>باقة المناسبة</h3>
-          <ul>
-            <li>ديكور أساسي وتنسيق طاولة</li>
-            <li>توزيعات بسيطة</li>
-            <li>ترتيب المدخل</li>
-            <li>متابعة يوم المناسبة</li>
-          </ul>
-          <a class="btn btn-line" href="#contact" data-wa data-pack="باقة المناسبة">اطلبي عرض سعر</a>
-        </article>
-        <article class="pack feature reveal">
-          <span class="tag">المتوازنة</span>
-          <div class="kicker">02</div>
-          <h3>باقة VIP</h3>
-          <ul>
-            <li>ديكور كامل: ستائر وجدار ورد وأقواس</li>
-            <li>أسماء مذهبة ولوحة Welcome</li>
-            <li>طاولة العروس والتوزيعات</li>
-            <li>ضيافة وتنسيق تقديم</li>
-            <li>تصوير فوتو للمناسبة</li>
-          </ul>
-          <a class="btn btn-solid" href="#contact" data-wa data-pack="باقة VIP">اطلبي عرض سعر</a>
-        </article>
-        <article class="pack reveal">
-          <div class="kicker">03</div>
-          <h3>باقة بلاتينيوم</h3>
-          <ul>
-            <li>كل شي بباقة VIP</li>
-            <li>تجهيز العروس كامل</li>
-            <li>توزيعات مطبوعة ومغلّفة</li>
-            <li>فيديو للمناسبة بعد الحفلة</li>
-            <li>متابعة قبل المناسبة بأسبوع</li>
-          </ul>
-          <a class="btn btn-line" href="#contact" data-wa data-pack="باقة بلاتينيوم">اطلبي عرض سعر</a>
-        </article>
-      </div>
-      <p class="packs-foot">بدك شي مختلف؟ منركّبلك باقة على قياس مناسبتك.</p>
-    </div>
-  </section>
-
-  <!-- ============ الأسئلة ============ -->
-  <section class="section">
+  <!-- ============ الأسئلة الشائعة ============ -->
+  <section class="section" id="faq">
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="k"><i></i>أسئلة شائعة<i></i></div>
-        <h2>قبل ما تحجزي</h2>
+        <h2>قبل ما تحجز</h2>
       </div>
       <div class="faq reveal">
         <details>
           <summary>كيف بتتحدد التكلفة؟</summary>
-          <p>على نوع المناسبة، عدد الضيوف، المكان، والخدمات اللي بتحتاجيها. بنبعتلك عرض واحد واضح فيه كل شي، وما في مبلغ بيطلع بعد الحجز.</p>
+          <p>التكلفة بتتحدد على نوع المناسبة، عدد الضيوف، المكان، والخدمات اللي بتحبها. بنبعتلك عرض واحد واضح فيه كل شي، وما في مبلغ بيطلع بعد الحجز.</p>
+        </details>
+        <details>
+          <summary>وين الأماكن اللي بتغطوها؟</summary>
+          <p>خدماتنا في حلب وريفها وإدلب وباقي المحافظات السورية. اكتب اسم المنطقة والمكان، وبنأكدلك التغطية والتفاصيل بعرض السعر.</p>
         </details>
         <details>
           <summary>من إمتى لازم أحجز؟</summary>
-          <p>كل ما بكرت أكتر، كان عندك خيار أوسع بالمواعيد والتفاصيل. ابعتيلي التاريخ وبنأكدلك الشواغر بسرعة.</p>
+          <p>كل ما بكرت أكتر، كان عندك خيار أوسع بالمواعيد والتفاصيل. اكتب التاريخ وبنأكدلك الشواغر بسرعة.</p>
         </details>
         <details>
-          <summary>بتغطوا منطقتي؟</summary>
-          <p>ابعتيلي اسم المنطقة والمكان، وبنأكدلك التغطية والتفاصيل بعرض السعر.</p>
+          <summary>في مجال أعدّل بالخدمات بعد الحجز؟</summary>
+          <p>أكيد. الخدمات نقطة بداية — بتزيد وبتنقص اللي بدك ياه، ومنركّبلك عرض على قياس مناسبتك.</p>
         </details>
         <details>
-          <summary>في مجال نغيّر بالباقة؟</summary>
-          <p>أكيد. الباقات نقطة بداية — بتاخدي منها وبتزيدي اللي بدك ياه، ومنركّبلك عرض على قياس مناسبتك.</p>
+          <summary>بتشتغلوا بغير محافظة؟</summary>
+          <p>إي، منغطي باقي المحافظات السورية حسب المناسبة والموعد. اكتبلنا المكان وبنأكدلك.</p>
         </details>
       </div>
     </div>
@@ -758,7 +839,7 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="k"><i></i>حجز سريع<i></i></div>
-        <h2>احجزي بثلاث خطوات</h2>
+        <h2>احجز بثلاث خطوات</h2>
         <p class="sec-sub">ثلاث أسئلة بس، وبعدها بتفتح رسالة واتساب جاهزة فيها كل التفاصيل.</p>
       </div>
 
@@ -793,7 +874,7 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
             <button type="button" class="opt" data-g="150">150</button>
             <button type="button" class="opt" data-g="أكثر من 200">أكثر من 200</button>
           </div>
-          <input type="number" class="wiz-input" id="wizGuests" inputmode="numeric" min="1" placeholder="أو اكتبي العدد" aria-label="عدد الضيوف">
+          <input type="number" class="wiz-input" id="wizGuests" inputmode="numeric" min="1" placeholder="أو اكتب العدد" aria-label="عدد الضيوف">
           <p class="wiz-preview" id="wizPreview"></p>
         </div>
 
@@ -802,7 +883,7 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
           <button type="button" class="btn btn-solid" id="wizNext" disabled>التالي</button>
           <a class="btn btn-solid" id="wizSend" href="#" target="_blank" rel="noopener" hidden>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.03.24-3.5-.73-2.97-1.17-4.85-4.25-5-4.45-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.17.01.41-.07.64.49.24.58.81 1.99.88 2.13.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.45.29.14.46.12.63-.07.17-.2.73-.85.93-1.14.19-.29.39-.24.65-.14.26.09 1.66.78 1.95.93.29.14.48.22.55.34.07.12.07.71-.17 1.39Z"/></svg>
-            أرسلي عالواتساب
+            أرسل عالواتساب
           </a>
         </div>
       </div>
@@ -814,9 +895,10 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
     <div class="wrap">
       <div class="contact reveal">
         <div class="orn"><i></i><b>✦</b><i></i></div>
-        <h2>احجزي تاريخك</h2>
+        <h2>احجز تاريخك</h2>
         <p>ابعتيلي نوع المناسبة، التاريخ، وعدد الضيوف — وبرجعلك بعرض سعر واضح على واتساب.</p>
-        <p class="contact-alt">أو <a class="ink-link" href="#book">احجزي بثلاث خطوات</a> بدون ما تكتبي شي.</p>
+        <p class="contact-alt">أو <a class="ink-link" href="#book">احجز بثلاث خطوات</a> بدون ما تكتب شي.</p>
+        <p class="contact-alt">خدماتنا في حلب وريفها وإدلب وباقي المحافظات السورية.</p>
         <div class="contact-actions">
           <a class="btn btn-solid" href="#contact" data-wa>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.03.24-3.5-.73-2.97-1.17-4.85-4.25-5-4.45-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.17.01.41-.07.64.49.24.58.81 1.99.88 2.13.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.45.29.14.46.12.63-.07.17-.2.73-.85.93-1.14.19-.29.39-.24.65-.14.26.09 1.66.78 1.95.93.29.14.48.22.55.34.07.12.07.71-.17 1.39Z"/></svg>
@@ -828,7 +910,7 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
           </a>
         </div>
         <div class="contact-meta">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-city></span>حلب، سوريا</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-city></span>سوريا - حلب - الحمدانية</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>بنرد على الرسائل بسرعة</span>
         </div>
       </div>
@@ -844,8 +926,8 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
     <nav class="foot-links" aria-label="روابط">
       <a href="#services">خدماتنا</a>
       <a href="#work">أعمالنا</a>
-      <a href="#packages">الباقات</a>
-      <a href="#book">احجزي</a>
+      <a href="#faq">أسئلة شائعة</a>
+      <a href="#book">احجز</a>
       <a href="#contact">تواصل</a>
     </nav>
     <p class="copy">© <span id="year">2026</span> تي أي تي لتنظيم الحفلات. الأسعار والتفاصيل بتتحدّد حسب المناسبة.</p>
@@ -1079,11 +1161,12 @@ const TAT = {
     <p class="wiz-q" id="svcQ"></p>
     <div class="wiz-opts" id="svcOpts"></div>
     <div id="svcField"></div>
+    <a class="wiz-wa" id="svcWa" href="#" target="_blank" rel="noopener">تواصل مباشر على واتساب</a>
     <p class="wiz-preview" id="svcPreview" hidden></p>
     <div class="wiz-nav">
       <button type="button" class="btn btn-line" id="svcBack" hidden>السابق</button>
       <button type="button" class="btn btn-solid" id="svcNext" disabled>التالي</button>
-      <a class="btn btn-solid" id="svcSend" href="#" target="_blank" rel="noopener" hidden>أرسلي عالواتساب</a>
+      <a class="btn btn-solid" id="svcSend" href="#" target="_blank" rel="noopener" hidden>أرسل عالواتساب</a>
     </div>
   </div>
 </div>
@@ -1092,44 +1175,63 @@ const TAT = {
 (function () {
   "use strict";
   var NUM = String(TAT.whatsapp).replace(/\D/g, "");
-  var PLACE = ["صالة", "بيت", "حديقة", "مسبح"];
-  /* الأربعة من نفس النوع: نفس الأسئلة بالضبط، والرسالة بتحكي أي واحد اختارت */
+  function waLink(m) { return "https://wa.me/" + NUM + "?text=" + encodeURIComponent(m); }
+  var PLACE = ["صالة", "بيت", "حديقة", "مسبح", "أخرى"];
   var EVENT_Q = [
     { k: "التاريخ", q: "شو تاريخ المناسبة؟", type: "date" },
     { k: "المكان", q: "وين المناسبة؟", type: "chips", opts: PLACE },
     { k: "عدد الضيوف", q: "كم عدد الضيوف تقريباً؟", type: "number" },
-    { k: "التنسيق", q: "شو التنسيق اللي بتحبيه؟", type: "chips", opts: ["زاوية أسماء", "كوشة وكراسي", "طاولة عقد", "تنسيق كامل"] }
+    { k: "التنسيق", q: "شو التنسيق اللي بتحبه؟", type: "chips", opts: ["زاوية أسماء", "كوشة وكراسي", "طاولة عقد", "تنسيق كامل", "أخرى"] }
   ];
+  var ADDON = ["مضيفات بلباس موحد", "دي جي", "قفل مبايلات", "فرقة رقص", "طبل", "تصوير", "بدون إضافات"];
+  var OCC = ["أعراس", "خطوبة", "تعارف", "كتب كتاب", "تشكر", "بيبي", "أعياد ميلاد", "أخرى"];
   var S = {
-    kosha: { name: "كوشة", qs: [
-      { k: "النمط", q: "شو نمط الكوشة اللي بتحبيها؟", type: "chips", opts: ["أبيض كلاسيك", "ذهبي فخم", "وردي ناعم", "على ذوقكم"] },
+    kosh: { name: "كوشة", qs: [
+      { k: "المناسبة", q: "شو المناسبة؟", type: "chips", opts: OCC },
+      { k: "النمط", q: "شو نمط الكوشة اللي بتحبه؟", type: "chips", opts: ["أبيض كلاسيك", "ذهبي فخم", "وردي ناعم", "على ذوقكم", "أخرى"] },
       { k: "المكان", q: "وين المناسبة؟", type: "chips", opts: PLACE },
-      { k: "التاريخ", q: "شو تاريخ المناسبة؟", type: "date" }
+      { k: "التاريخ", q: "شو تاريخ المناسبة؟", type: "date" },
+      { k: "خدمات إضافية", q: "بتحب تضيف خدمة من الخدمات الإضافية؟ (تقدر تختار أكتر من وحدة)", type: "multi", opts: ADDON }
+    ]},
+    baby: { name: "استقبال مولود", qs: [
+      { k: "الزينة", q: "الزينة بالمشفى ولا في البيت؟", type: "chips", opts: ["بالمشفى", "في البيت", "بالاثنين", "أخرى"] },
+      { k: "المكان", q: "وين المناسبة؟", type: "chips", opts: ["حلب", "ريف حلب", "إدلب", "محافظة تانية", "أخرى"] },
+      { k: "الموديل", q: "شو الموديل اللي بتحبه؟", type: "chips", opts: ["أزرق كلاسيك", "وردي ناعم", "ذهبي", "أبيض وأخضر", "أخرى"] },
+      { k: "التاريخ", q: "شو التاريخ المتوقع؟", type: "date" }
+    ]},
+    tawzee: { name: "توزيعات", qs: [
+      { k: "المناسبة", q: "توزيعات لأي مناسبة؟", type: "chips", opts: OCC },
+      { k: "العدد", q: "كم عدد التوزيعات تقريباً؟", type: "number" },
+      { k: "التاريخ", q: "شو تاريخ المناسبة؟", type: "date" },
+      { k: "النوع", q: "شو نوع التوزيعات؟", type: "chips", opts: ["مكسرات", "شوكولا", "حلويات صغيرة", "مشكّل", "أخرى"] }
     ]},
     fruit: { name: "بوفيه فواكه", qs: [
+      { k: "المناسبة", q: "شو المناسبة؟", type: "chips", opts: OCC },
       { k: "عدد الضيوف", q: "كم عدد الضيوف تقريباً؟", type: "number" },
       { k: "التاريخ", q: "شو تاريخ المناسبة؟", type: "date" },
-      { k: "التقديم", q: "كيف بتحبي التقديم؟", type: "chips", opts: ["فواكه مقطّعة", "أبراج فواكه", "تشكيلة كاملة"] }
+      { k: "التقديم", q: "كيف بتحب التقديم؟", type: "chips", opts: ["فواكه مقطّعة", "أبراج فواكه", "تشكيلة كاملة", "أخرى"] }
     ]},
     sweets: { name: "بوفيه حلويات", qs: [
+      { k: "المناسبة", q: "شو المناسبة؟", type: "chips", opts: OCC },
       { k: "عدد الضيوف", q: "كم عدد الضيوف تقريباً؟", type: "number" },
       { k: "التاريخ", q: "شو تاريخ المناسبة؟", type: "date" },
-      { k: "التقديم", q: "كيف بتحبي التقديم؟", type: "chips", opts: ["بوفيه مفتوح", "أطباق موزّعة", "توزيعات صغيرة", "مشكّل"] }
+      { k: "التقديم", q: "كيف بتحب التقديم؟", type: "chips", opts: ["بوفيه مفتوح", "أطباق موزّعة", "توزيعات صغيرة", "مشكّل", "أخرى"] }
     ]},
     open: { name: "بوفيه أكل مفتوح", qs: [
+      { k: "المناسبة", q: "شو المناسبة؟", type: "chips", opts: OCC },
       { k: "عدد الضيوف", q: "كم عدد الضيوف تقريباً؟", type: "number" },
       { k: "التاريخ", q: "شو تاريخ المناسبة؟", type: "date" },
-      { k: "نوع الأكل", q: "شو نوع الأكل المفضّل؟", type: "chips", opts: ["شرقي", "غربي", "مشاوي", "مشكّل"] }
+      { k: "نوع الأكل", q: "شو نوع الأكل المفضّل؟", type: "chips", opts: ["شرقي", "غربي", "مشاوي", "مشكّل", "أخرى"] }
     ]},
     hostess: { name: "مضيفات بلباس موحد", qs: [
-      { k: "عدد المضيفات", q: "كم مضيفة بتحتاجي؟", type: "chips", opts: ["2", "4", "6", "أكثر"] },
+      { k: "عدد المضيفات", q: "كم مضيفة بتحتاج؟", type: "chips", opts: ["2", "4", "6", "أكثر"] },
       { k: "عدد الساعات", q: "كم ساعة؟", type: "chips", opts: ["4", "6", "8", "أكثر"] },
-      { k: "لون اللباس", q: "شو لون اللباس الموحد؟", type: "chips", opts: ["أسود", "أبيض", "بيج", "حسب الثيم"] }
+      { k: "لون اللباس", q: "شو لون اللباس الموحد؟", type: "chips", opts: ["أسود", "أبيض", "بيج", "حسب الثيم", "أخرى"] }
     ]},
     dj: { name: "دي جي", qs: [
       { k: "عدد الساعات", q: "كم ساعة بدك الدي جي؟", type: "chips", opts: ["3", "4", "6", "8"] },
       { k: "المكان", q: "وين المناسبة؟", type: "chips", opts: PLACE },
-      { k: "نوع الموسيقى", q: "شو نوع الموسيقى؟", type: "chips", opts: ["عربي", "أجنبي", "مشكّل", "حسب الطلب"] }
+      { k: "نوع الموسيقى", q: "شو نوع الموسيقى؟", type: "chips", opts: ["عربي", "أجنبي", "مشكّل", "حسب الطلب", "أخرى"] }
     ]},
     phones: { name: "خدمة قفل مبايلات", qs: [
       { k: "عدد الموبايلات", q: "كم موبايل تقريباً؟", type: "number" },
@@ -1153,65 +1255,87 @@ const TAT = {
     ]},
     aqd: { name: "كتب كتاب", qs: EVENT_Q },
     tarof: { name: "تعارف", qs: EVENT_Q },
-    khitba: { name: "خطبة", qs: EVENT_Q },
+    khitba: { name: "خطوبة", qs: EVENT_Q },
     tashakor: { name: "تشكر", qs: EVENT_Q }
   };
-  var NUM_AR = ["١", "٢", "٣", "٤"];
+  var NUM_AR = ["١", "٢", "٣", "٤", "٥", "٦"];
   var sheet = document.getElementById("svcSheet");
   if (!sheet) return;
   var titleEl = document.getElementById("svcTitle"), barEl = document.getElementById("svcBar"),
       qEl = document.getElementById("svcQ"), optsEl = document.getElementById("svcOpts"),
       fieldEl = document.getElementById("svcField"), prevEl = document.getElementById("svcPreview"),
       backBtn = document.getElementById("svcBack"), nextBtn = document.getElementById("svcNext"),
-      sendBtn = document.getElementById("svcSend");
+      sendBtn = document.getElementById("svcSend"), waEl = document.getElementById("svcWa");
   var cur = null, idx = 0, ans = {};
 
   function fmtDate(v) { var p = String(v).split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : v; }
+  function filled(v) {
+    if (v === undefined || v === null) return false;
+    if (Object.prototype.toString.call(v) === "[object Array]") return v.length > 0;
+    return String(v).trim() !== "";
+  }
   function build() {
     var s = S[cur], out = ["مرحبا تي أي تي، بدي خدمة " + s.name + "."];
     s.qs.forEach(function (q) {
       var v = ans[q.k];
-      if (v !== undefined && String(v).trim() !== "") out.push(q.k + ": " + (q.type === "date" ? fmtDate(v) : v));
+      if (filled(v)) out.push(q.k + ": " + (q.type === "date" ? fmtDate(v) : (Object.prototype.toString.call(v) === "[object Array]" ? v.join("، ") : v)));
     });
     return out.join("\n");
   }
   function sync() {
     var s = S[cur], q = s.qs[idx], last = idx === s.qs.length - 1;
-    var has = ans[q.k] !== undefined && String(ans[q.k]).trim() !== "";
     nextBtn.hidden = last; sendBtn.hidden = !last; backBtn.hidden = idx === 0;
-    nextBtn.disabled = !has;
-    if (last) {
-      prevEl.hidden = false; prevEl.textContent = build();
-      sendBtn.setAttribute("href", "https://wa.me/" + NUM + "?text=" + encodeURIComponent(build()));
-    } else { prevEl.hidden = true; }
+    nextBtn.disabled = !filled(ans[q.k]);
+    if (last) { prevEl.hidden = false; prevEl.textContent = build(); sendBtn.setAttribute("href", waLink(build())); }
+    else { prevEl.hidden = true; }
+    if (waEl) {
+      var msg = ["مرحبا تي أي تي، بدي أسأل عن " + s.name + "."];
+      waEl.setAttribute("href", waLink(msg.join("\n")));
+    }
   }
   function render() {
-    var s = S[cur], q = s.qs[idx];
+    var s = S[cur], q = s.qs[idx], i;
     titleEl.textContent = s.name;
-    barEl.innerHTML = s.qs.map(function (_, i) { return '<span class="' + (i <= idx ? "on" : "") + '"></span>'; }).join("");
+    barEl.innerHTML = s.qs.map(function (_, n) { return '<span class="' + (n <= idx ? "on" : "") + '"></span>'; }).join("");
     qEl.innerHTML = '<span class="wiz-num">' + (NUM_AR[idx] || "") + "</span>" + q.q;
     optsEl.innerHTML = ""; fieldEl.innerHTML = "";
-    if (q.type === "chips") {
+    if (q.type === "chips" || q.type === "multi") {
       q.opts.forEach(function (o) {
         var b = document.createElement("button");
-        b.type = "button"; b.className = "opt" + (ans[q.k] === o ? " on" : ""); b.textContent = o;
-        b.onclick = function () { ans[q.k] = o; render(); };
+        var on = q.type === "multi"
+          ? (Object.prototype.toString.call(ans[q.k]) === "[object Array]" && ans[q.k].indexOf(o) > -1)
+          : ans[q.k] === o;
+        b.type = "button"; b.className = "opt" + (on ? " on" : ""); b.textContent = o;
+        b.onclick = function () {
+          if (q.type === "multi") {
+            var arr = Object.prototype.toString.call(ans[q.k]) === "[object Array]" ? ans[q.k].slice() : [];
+            var at = arr.indexOf(o);
+            if (at > -1) arr.splice(at, 1);
+            else {
+              if (o === "بدون إضافات") arr = ["بدون إضافات"];
+              else { arr = arr.filter(function (x) { return x !== "بدون إضافات"; }); arr.push(o); }
+            }
+            ans[q.k] = arr;
+          } else { ans[q.k] = o; }
+          render();
+        };
         optsEl.appendChild(b);
       });
     } else {
-      var i = document.createElement("input");
-      i.type = q.type === "date" ? "date" : "number";
-      i.className = "wiz-input" + (q.type === "date" ? " ltr" : "");
-      if (q.type === "number") { i.inputMode = "numeric"; i.min = "1"; i.placeholder = "اكتبي العدد"; }
-      if (ans[q.k]) i.value = ans[q.k];
-      i.oninput = function () { ans[q.k] = i.value; sync(); };
-      fieldEl.appendChild(i);
+      var inp = document.createElement("input");
+      inp.type = q.type === "date" ? "date" : "number";
+      inp.className = "wiz-input" + (q.type === "date" ? " ltr" : "");
+      if (q.type === "number") { inp.inputMode = "numeric"; inp.min = "1"; inp.placeholder = "اكتب العدد"; }
+      if (ans[q.k]) inp.value = ans[q.k];
+      inp.oninput = function () { ans[q.k] = inp.value; sync(); };
+      fieldEl.appendChild(inp);
     }
     sync();
   }
-  function open(id) {
+  function open(id, preset) {
     if (!S[id]) return;
     cur = id; idx = 0; ans = {};
+    if (preset) { ans[S[id].qs[0].k] = preset; idx = 1; }
     sheet.hidden = false;
     document.documentElement.classList.add("lock");
     render();
@@ -1221,7 +1345,9 @@ const TAT = {
     document.documentElement.classList.remove("lock");
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-svc]"), function (b) {
-    b.addEventListener("click", function () { open(b.getAttribute("data-svc")); });
+    b.addEventListener("click", function () {
+      open(b.getAttribute("data-svc"), b.getAttribute("data-preset") || "");
+    });
   });
   Array.prototype.forEach.call(sheet.querySelectorAll("[data-close]"), function (b) {
     b.addEventListener("click", close);
@@ -1230,7 +1356,7 @@ const TAT = {
   backBtn.addEventListener("click", function () { if (idx > 0) { idx--; render(); } });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) close(); });
 
-  /* فلتر المعرض */
+  /* فلتر المعرض + سؤال السعر على واتساب */
   var fBtns = document.querySelectorAll(".gal-filter .opt");
   Array.prototype.forEach.call(fBtns, function (b) {
     b.addEventListener("click", function () {
@@ -1241,6 +1367,20 @@ const TAT = {
       });
     });
   });
+  Array.prototype.forEach.call(document.querySelectorAll(".gal-link"), function (a) {
+    var what = a.getAttribute("data-cost") || "";
+    a.setAttribute("href", waLink("مرحبا تي أي تي، كم تكلفة هاي؟" + (what ? "\n" + what : "")));
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener");
+  });
+
+  /* اللوجو: بيظهر بس إذا الملف موجود */
+  var lg = document.getElementById("brandLogo");
+  if (lg) {
+    lg.addEventListener("load", function () { lg.hidden = false; var t = document.querySelector(".brand-txt"); if (t) t.hidden = true; });
+    lg.addEventListener("error", function () { lg.hidden = true; });
+    if (lg.complete && lg.naturalWidth > 0) { lg.hidden = false; var t2 = document.querySelector(".brand-txt"); if (t2) t2.hidden = true; }
+  }
 })();
 </script>
 
