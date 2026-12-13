@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050506">
-<title>TAT لتنظيم الحفلات — أعراس، خطوبة، بيبي شاور وتوزيعات</title>
-<meta name="description" content="TAT لتنظيم الحفلات: تنظيم، ديكور وتنسيق، تجهيز عرائس وتوزيعات، تصوير وضيافة — أعراس، خطوبة، بيبي شاور وتوزيعات ">
-<meta property="og:title" content="TAT لتنظيم الحفلات">
+<title>تي أي تي لتنظيم الحفلات — أعراس، خطوبة، بيبي شاور وتوزيعات</title>
+<meta name="description" content="تي أي تي لتنظيم الحفلات: تنظيم، ديكور وتنسيق، تجهيز عرائس وتوزيعات، تصوير وضيافة — أعراس، خطوبة، بيبي شاور وتوزيعات ">
+<meta property="og:title" content="تي أي تي لتنظيم الحفلات">
 <meta property="og:description" content="ديكور وتنسيق، تجهيز عرائس وتوزيعات، ضيافة وتصوير — كل تفاصيل المناسبة بذوق واحد.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='24' fill='%23EBD9B4' text-anchor='middle'%3ETAT%3C/text%3E%3C/svg%3E">
 
-<style>
-/* ============================================================
+<style>/* ============================================================
    Tat لتنظيم الحفلات — النسخة الليلية (أسود وشامبانيا)
    الملفات: index.html + مجلد images/
    ============================================================ */
@@ -44,6 +43,7 @@ ul{margin:0;padding:0;list-style:none}
 .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:18px}
 @media(min-width:860px){.wrap{padding-inline:28px}}
 .section{padding-block:44px;border-top:1px solid var(--line)}
+section[id]{scroll-margin-top:78px}
 @media(min-width:860px){.section{padding-block:72px}}
 
 /* ---------- الترويسة ---------- */
@@ -324,6 +324,51 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- الحجز بثلاث خطوات ---------- */
+.wiz{
+  margin-top:26px;border:1px solid rgba(201,162,74,.42);border-radius:18px;
+  background:linear-gradient(170deg,rgba(201,162,74,.10),rgba(255,235,200,.02) 55%,rgba(0,0,0,.28));
+  padding:22px 18px 20px;max-width:560px;margin-inline:auto;
+  box-shadow:0 30px 60px -40px rgba(201,162,74,.5);
+}
+.wiz-bar{display:flex;gap:6px;margin-bottom:20px}
+.wiz-bar span{flex:1;height:2px;border-radius:2px;background:rgba(235,217,180,.18);transition:background .3s ease}
+.wiz-bar span.on{background:linear-gradient(90deg,var(--gold),#F3E3C1)}
+.wiz-q{font-family:var(--naskh);font-size:17px;font-weight:700;color:var(--ink);line-height:1.7}
+.wiz-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.opt{
+  font-family:var(--sans);font-size:13.5px;color:var(--champ);cursor:pointer;
+  padding:9px 16px;border-radius:999px;border:1px solid rgba(235,217,180,.26);
+  background:rgba(255,240,210,.05);transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.opt:hover{background:rgba(255,240,210,.1)}
+.opt.on{background:linear-gradient(180deg,#F7EAD0,#E4C88B 60%,#B98F3E);color:#0A0A0B;border-color:transparent;font-weight:700}
+.wiz-input{
+  margin-top:14px;width:100%;min-height:48px;padding:0 14px;border-radius:12px;
+  background:rgba(255,240,210,.06);border:1px solid rgba(235,217,180,.26);color:var(--ink);
+  font-family:var(--sans);font-size:14px;
+}
+.wiz-input:focus{outline:none;border-color:rgba(201,162,74,.8);background:rgba(255,240,210,.1)}
+.wiz-input::placeholder{color:rgba(235,217,180,.45)}
+.wiz-input[type=number]::-webkit-inner-spin-button,.wiz-input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.wiz-input[type=number]{-moz-appearance:textfield}
+.wiz-hint{color:#A9A08F;font-size:11.5px;margin-top:9px;line-height:1.75}
+.wiz-preview{
+  margin-top:16px;padding:12px 14px;border-radius:12px;white-space:pre-line;
+  background:rgba(0,0,0,.34);border:1px solid rgba(235,217,180,.16);
+  color:#CFC6B5;font-size:12.5px;line-height:1.9;
+}
+.wiz-nav{display:flex;gap:10px;margin-top:18px;align-items:center}
+.wiz-nav .btn{min-height:48px;font-size:14px;flex:1;padding:0 12px;white-space:nowrap}
+.wiz-nav .btn[hidden],.wiz-step[hidden]{display:none!important}
+.wiz-nav .btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+.wiz-num{color:var(--gold);font-family:var(--sans);font-weight:700;margin-inline-end:6px}
+.ink-link{color:var(--champ);border-bottom:1px solid rgba(201,162,74,.65)}
+.contact-alt{margin-top:12px;font-size:13px;color:#A9A08F}
+@keyframes stepIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+.motion .wiz-step:not([hidden]){animation:stepIn .34s cubic-bezier(.22,.68,.24,1) both}
+@media(prefers-reduced-motion:reduce){.motion .wiz-step:not([hidden]){animation:none}}
+
 /* ---------- حركة الظهور ---------- */
 .reveal{transition:none}
 .motion .reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .7s cubic-bezier(.22,.68,.24,1),transform .7s cubic-bezier(.22,.68,.24,1)}
@@ -373,6 +418,8 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
   html{scroll-behavior:auto}
 }
 
+/* الاسم العربي الكامل تحت شعار TAT في الفوتر */
+.foot-name{margin-top:8px;font-size:12.5px;letter-spacing:0;color:#C9C0AF;line-height:1.9}
 </style>
 <script>if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("motion");</script>
 </head>
@@ -380,11 +427,12 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand ltr" href="#top" aria-label="TAT لتنظيم الحفلات">TAT<small>لتنظيم الحفلات</small></a>
+    <a class="brand ltr" href="#top" aria-label="تي أي تي لتنظيم الحفلات">TAT<small>لتنظيم الحفلات</small></a>
     <nav class="nav" aria-label="أقسام الموقع">
       <a href="#services">خدماتنا</a>
       <a href="#work">أعمالنا</a>
       <a href="#packages">الباقات</a>
+      <a href="#book">احجزي</a>
       <a href="#contact">تواصل</a>
     </nav>
     <a class="btn btn-solid" href="#contact" data-wa>احجزي الآن</a>
@@ -561,6 +609,59 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
     </div>
   </section>
 
+  <!-- ============ الحجز بثلاث خطوات ============ -->
+  <section class="section" id="book">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="k"><i></i>حجز سريع<i></i></div>
+        <h2>احجزي بثلاث خطوات</h2>
+        <p class="sec-sub">ثلاث أسئلة بس، وبعدها بتفتح رسالة واتساب جاهزة فيها كل التفاصيل.</p>
+      </div>
+
+      <div class="wiz reveal" id="wiz">
+        <div class="wiz-bar" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+
+        <div class="wiz-step" data-s="1">
+          <p class="wiz-q"><span class="wiz-num">١</span>شو نوع المناسبة؟</p>
+          <div class="wiz-opts" role="group" aria-label="نوع المناسبة">
+            <button type="button" class="opt" data-occ="عروس">عروس</button>
+            <button type="button" class="opt" data-occ="بيبي شاور">بيبي شاور</button>
+            <button type="button" class="opt" data-occ="خطوبة">خطوبة</button>
+            <button type="button" class="opt" data-occ="تخرج">تخرج</button>
+            <button type="button" class="opt" data-occ="أخرى">أخرى</button>
+          </div>
+        </div>
+
+        <div class="wiz-step" data-s="2" hidden>
+          <p class="wiz-q"><span class="wiz-num">٢</span>شو تاريخ المناسبة؟</p>
+          <input type="date" class="wiz-input ltr" id="wizDate" aria-label="تاريخ المناسبة">
+          <p class="wiz-hint">إذا التاريخ لسا ما تحدّد، كمّلي وبنحددو مع بعض.</p>
+        </div>
+
+        <div class="wiz-step" data-s="3" hidden>
+          <p class="wiz-q"><span class="wiz-num">٣</span>كم عدد الضيوف تقريباً؟</p>
+          <div class="wiz-opts" role="group" aria-label="عدد الضيوف">
+            <button type="button" class="opt" data-g="50">50</button>
+            <button type="button" class="opt" data-g="100">100</button>
+            <button type="button" class="opt" data-g="150">150</button>
+            <button type="button" class="opt" data-g="أكثر من 200">أكثر من 200</button>
+          </div>
+          <input type="number" class="wiz-input" id="wizGuests" inputmode="numeric" min="1" placeholder="أو اكتبي العدد" aria-label="عدد الضيوف">
+          <p class="wiz-preview" id="wizPreview"></p>
+        </div>
+
+        <div class="wiz-nav">
+          <button type="button" class="btn btn-line" id="wizBack" hidden>السابق</button>
+          <button type="button" class="btn btn-solid" id="wizNext" disabled>التالي</button>
+          <a class="btn btn-solid" id="wizSend" href="#" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.03.24-3.5-.73-2.97-1.17-4.85-4.25-5-4.45-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.17.01.41-.07.64.49.24.58.81 1.99.88 2.13.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.45.29.14.46.12.63-.07.17-.2.73-.85.93-1.14.19-.29.39-.24.65-.14.26.09 1.66.78 1.95.93.29.14.48.22.55.34.07.12.07.71-.17 1.39Z"/></svg>
+            أرسلي عالواتساب
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ التواصل ============ -->
   <section class="section" id="contact">
     <div class="wrap">
@@ -568,6 +669,7 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
         <div class="orn"><i></i><b>✦</b><i></i></div>
         <h2>احجزي تاريخك</h2>
         <p>ابعتيلي نوع المناسبة، التاريخ، وعدد الضيوف — وبرجعلك بعرض سعر واضح على واتساب.</p>
+        <p class="contact-alt">أو <a class="ink-link" href="#book">احجزي بثلاث خطوات</a> بدون ما تكتبي شي.</p>
         <div class="contact-actions">
           <a class="btn btn-solid" href="#contact" data-wa>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.03.24-3.5-.73-2.97-1.17-4.85-4.25-5-4.45-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.17.01.41-.07.64.49.24.58.81 1.99.88 2.13.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.45.29.14.46.12.63-.07.17-.2.73-.85.93-1.14.19-.29.39-.24.65-.14.26.09 1.66.78 1.95.93.29.14.48.22.55.34.07.12.07.71-.17 1.39Z"/></svg>
@@ -591,13 +693,15 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
 <footer>
   <div class="wrap">
     <div class="foot-brand ltr">TAT</div>
+    <div class="foot-name">تي أي تي لتنظيم الحفلات</div>
     <nav class="foot-links" aria-label="روابط">
       <a href="#services">خدماتنا</a>
       <a href="#work">أعمالنا</a>
       <a href="#packages">الباقات</a>
+      <a href="#book">احجزي</a>
       <a href="#contact">تواصل</a>
     </nav>
-    <p class="copy">© <span id="year">2026</span> TAT لتنظيم الحفلات. الأسعار والتفاصيل بتتحدّد حسب المناسبة.</p>
+    <p class="copy">© <span id="year">2026</span> تي أي تي لتنظيم الحفلات. الأسعار والتفاصيل بتتحدّد حسب المناسبة.</p>
   </div>
 </footer>
 
@@ -615,9 +719,10 @@ footer{border-top:1px solid var(--line);padding-block:30px 34px;text-align:cente
 const TAT = {
   /* 1) رقم الواتساب: رمز الدولة + الرقم، بدون + وبدون أصفار
         مثال سوريا: 0948 590 710  →  "963948590710"
-        ★ لسا مكان فارغ (placeholder) — بدّله برقمك المؤكد */
-  whatsapp: "963000000000",
-  whatsappIsPlaceholder: true,
+        ★ الرقم الحالي مؤقت ولم يتأكد بعد — بدّله من هون بس، وكل أزرار
+          الواتساب بتتغير معه (الهيدر، الهيرو، الباقات، التواصل، الزر العائم، الحجز). */
+  whatsapp: "+963948590710",
+  whatsappIsPlaceholder: false,
 
   /* 2) رقم الاتصال: كيف بيظهر، وكيف بيتصل فعلياً */
   phoneDisplay: "+963 000 000 000",
@@ -634,7 +739,7 @@ const TAT = {
   heroPoster: "",
 
   /* 5) رسالة الواتساب الجاهزة */
-  waMessage: "مرحبا TAT، بدي أعرف تفاصيل تنظيم مناسبة.\nنوع المناسبة: \nالتاريخ: \nعدد الضيوف: "
+  waMessage: "مرحبا تي أي تي، بدي أعرف تفاصيل تنظيم مناسبة."
 };
 </script>
 
@@ -740,6 +845,79 @@ const TAT = {
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener("scroll", onScroll, { passive: true });
   frame();
+})();
+</script>
+<script>
+/* الحجز بثلاث خطوات: كله بالمتصفح، بلا سيرفر وبلا إرسال — بس رسالة واتساب جاهزة */
+(function () {
+  "use strict";
+  var wiz = document.getElementById("wiz");
+  if (!wiz || typeof TAT === "undefined") return;
+  var steps = wiz.querySelectorAll(".wiz-step");
+  var bar = wiz.querySelectorAll(".wiz-bar span");
+  var next = document.getElementById("wizNext");
+  var back = document.getElementById("wizBack");
+  var send = document.getElementById("wizSend");
+  var dateEl = document.getElementById("wizDate");
+  var guestsEl = document.getElementById("wizGuests");
+  var preview = document.getElementById("wizPreview");
+  var state = { occ: "", date: "", guests: "" };
+  var step = 1;
+
+  function num() { return String(TAT.whatsapp).replace(/\D/g, ""); }
+  function niceDate(v) {
+    if (!v) return "";
+    var p = v.split("-");
+    if (p.length !== 3) return v;
+    return p[2] + "/" + p[1] + "/" + p[0];
+  }
+  function msg() {
+    return [
+      "مرحبا تي أي تي، بدي احجز مناسبة.",
+      "نوع المناسبة: " + (state.occ || "لسا ما تحدّد"),
+      "التاريخ: " + (niceDate(state.date) || "لسا ما تحدّد"),
+      "عدد الضيوف: " + (state.guests || "لسا ما تحدّد")
+    ].join("\n");
+  }
+  function refresh() {
+    var i;
+    for (i = 0; i < steps.length; i++) steps[i].hidden = (i + 1) !== step;
+    for (i = 0; i < bar.length; i++) bar[i].className = i < step ? "on" : "";
+    back.hidden = step === 1;
+    next.hidden = step === 3;
+    send.hidden = step !== 3;
+    next.disabled = step === 1 && !state.occ;
+    if (preview) preview.textContent = msg();
+    if (send) send.setAttribute("href", "https://wa.me/" + num() + "?text=" + encodeURIComponent(msg()));
+  }
+
+  Array.prototype.forEach.call(wiz.querySelectorAll(".opt"), function (b) {
+    b.addEventListener("click", function () {
+      var group = b.parentNode;
+      Array.prototype.forEach.call(group.querySelectorAll(".opt"), function (o) { o.classList.remove("on"); });
+      b.classList.add("on");
+      if (b.hasAttribute("data-occ")) state.occ = b.getAttribute("data-occ");
+      else {
+        state.guests = b.getAttribute("data-g");
+        if (guestsEl) guestsEl.value = "";
+      }
+      refresh();
+    });
+  });
+
+  if (dateEl) dateEl.addEventListener("change", function () { state.date = dateEl.value; refresh(); });
+  if (guestsEl) guestsEl.addEventListener("input", function () {
+    state.guests = guestsEl.value ? guestsEl.value.replace(/[^0-9]/g, "") : "";
+    if (state.guests) {
+      Array.prototype.forEach.call(wiz.querySelectorAll(".opt[data-g]"), function (o) { o.classList.remove("on"); });
+    }
+    refresh();
+  });
+
+  next.addEventListener("click", function () { if (step < 3) { step++; refresh(); } });
+  back.addEventListener("click", function () { if (step > 1) { step--; refresh(); } });
+
+  refresh();
 })();
 </script>
 </body>
