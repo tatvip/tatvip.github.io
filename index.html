@@ -60,7 +60,7 @@ ul{margin:0;padding:0;list-style:none}
 .nav{display:none;gap:18px;font-size:13px;color:var(--muted)}
 .nav a:hover{color:var(--champ)}
 @media(min-width:860px){.nav{display:flex}}
-.top .btn{min-height:36px;padding:0 14px;font-size:12.5px}
+.top .btn{min-height:34px;padding:0 11px;font-size:11.5px;white-space:nowrap}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
@@ -147,15 +147,15 @@ ul{margin:0;padding:0;list-style:none}
 
 /* ---------- sheet ---------- */
 .lock{overflow:hidden}
-.sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-start;justify-content:center;padding-top:5vh}
 .sheet[hidden]{display:none!important}
 .sheet-bg{position:absolute;inset:0;background:rgba(3,3,4,.76);backdrop-filter:blur(6px)}
-.sheet-card{position:relative;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;
+.sheet-card{position:relative;width:100%;max-width:560px;max-height:86vh;overflow-y:auto;
   overscroll-behavior:contain;background:linear-gradient(180deg,#0D0C0B,#08080A);
-  border:1px solid rgba(201,162,74,.44);border-radius:18px 18px 0 0;
+  border:1px solid rgba(201,162,74,.44);border-radius:18px;
   padding:16px 14px calc(18px + env(safe-area-inset-bottom));
   box-shadow:0 -24px 70px rgba(0,0,0,.75);animation:sheetIn .28s cubic-bezier(.22,.68,.24,1) both}
-@media(min-width:700px){.sheet{align-items:center}.sheet-card{border-radius:18px;margin:0 16px}}
+@media(min-width:700px){.sheet{align-items:center;padding-top:0}.sheet-card{margin:0 16px}}
 @keyframes sheetIn{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.sheet-card{animation:none}}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
@@ -164,6 +164,22 @@ ul{margin:0;padding:0;list-style:none}
 .sheet-x:hover{color:var(--champ)}
 .wiz-wa{display:inline-block;margin-top:10px;font-size:12px;color:var(--champ);
   text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- pick: photo choices ---------- */
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;width:100%}
+@media(min-width:520px){.pick{grid-template-columns:repeat(3,1fr)}}
+.pick-item{position:relative;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:#0C0B0A;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .18s,transform .18s}
+.pick-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;
+  filter:saturate(1.03) contrast(1.03) brightness(.97)}
+.pick-item span{display:block;padding:6px 5px;font-size:11.5px;font-weight:700;color:var(--champ);
+  background:rgba(0,0,0,.6);text-align:center;line-height:1.5}
+.pick-item:active{transform:scale(.99)}
+.pick-item.on{border-color:rgba(213,182,100,.95);box-shadow:0 0 0 1px rgba(213,182,100,.55)}
+.pick-item.on span{color:#0A0A0B;background:linear-gradient(180deg,#F7EAD0,#E4C88B 60%,#C9A24A)}
+.pick-other{display:flex;align-items:center;justify-content:center;min-height:104px;
+  font-size:13px;font-weight:700;color:var(--champ);background:rgba(255,240,210,.05)}
+.wiz-area{min-height:86px;padding:10px 12px;line-height:1.75;resize:vertical;font-size:14px}
 
 /* ---------- work block inside the sheet ---------- */
 .work{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
@@ -230,7 +246,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 28px;text-align:cente
       <a href="#book">احجز</a>
       <a href="#contact">تواصل</a>
     </nav>
-    <a class="btn btn-solid" href="#contact" data-wa>احجز الآن</a>
+    <a class="btn btn-solid" href="#contact" data-wa>احجز بسرعة الآن</a>
   </div>
 </header>
 
@@ -254,8 +270,8 @@ footer{border-top:1px solid var(--line);padding-block:24px 28px;text-align:cente
       </div>
       <div class="svc reveal">
         <button type="button" class="svc-card" data-svc="kosh">
-          <span class="svc-thumb"><img src="images/work/kosha-2.jpg" alt="كوشات أعراس" loading="lazy"></span>
-          <span class="svc-body"><h3>كوشات أعراس</h3><span class="svc-go">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span></span>
+          <span class="svc-thumb"><img src="images/work/kosha-2.jpg" alt="كوشات عرائس" loading="lazy"></span>
+          <span class="svc-body"><h3>كوشات عرائس</h3><span class="svc-go">التفاصيل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l-6 6 6 6"/></svg></span></span>
         </button>
         <button type="button" class="svc-card" data-svc="baby">
           <span class="svc-thumb"><img src="images/work/kosha-1.jpg" alt="استقبال مولود" loading="lazy"></span>
@@ -436,7 +452,7 @@ const TAT = {
   city: "",
   waMessage: "مرحبا تي أي تي، بدي أعرف تفاصيل تنظيم مناسبة."
 };
-const SERVICES = {"kosh": {"name": "كوشات أعراس", "qs": [{"k": "المناسبة", "q": "شو المناسبة؟", "type": "chips", "opts": ["كتب كتاب", "خطوبة", "تعارف", "تشكر", "عرس"]}, {"k": "نوع الكوشة", "q": "شو نوع الكوشة اللي بتحبه؟", "type": "chips", "opts": ["كلاسيك أبيض", "ذهبي فخم", "ورد طبيعي", "ورد صناعي", "مودرن", "على ذوقكم", "أخرى"]}, {"k": "المكان", "q": "وين المناسبة؟", "type": "chips", "opts": ["صالة", "بيت", "حديقة", "مسبح", "أخرى"]}, {"k": "التاريخ", "q": "شو تاريخ المناسبة؟", "type": "date"}, {"k": "خدمات إضافية", "q": "بتحب تضيف خدمة من الخدمات الإضافية؟ (تقدر تختار أكتر من وحدة)", "type": "multi", "opts": ["مضيفات بلباس موحد", "دي جي", "فرقة رقص", "طبل", "تصوير", "قفل مبايلات", "بدون إضافات"]}], "photos": [{"f": "kosha-2.jpg", "d": "كوشة أعراس كلاسيك أبيض وذهبي"}, {"f": "kosha-1.jpg", "d": "كوشة داخلية بستائر بيضاء وورد"}, {"f": "aqd-1.jpg", "d": "كوشة أسماء مذهبة مع ورد أبيض — كتب كتاب"}, {"f": "aqd-2.jpg", "d": "كوشة كتب كتاب بأسماء مذهبة في حديقة"}, {"f": "aqd-3.jpg", "d": "كوشة ذهبية بأقواس وورد — كتب كتاب"}, {"f": "tarof-1.jpg", "d": "طاولة تعارف بستاند أسود وورد أبيض"}, {"f": "tarof-3.jpg", "d": "حائط تعارف بأسماء مذهبة"}]}, "baby": {"name": "استقبال مولود", "qs": [{"k": "نوع الاستقبال", "q": "شو نوع الاستقبال؟", "type": "chips", "opts": ["كوشة بنات", "استقبال بنات", "استقبال صبيان"]}, {"k": "المكان", "q": "وين الاستقبال؟", "type": "chips", "opts": ["بيت", "مشفى", "صالة", "حديقة", "أخرى"]}, {"k": "الموديل", "q": "شو الموديل اللي بتحبه؟", "type": "chips", "opts": ["وردي ناعم", "أزرق كلاسيك", "ذهبي", "أبيض وأخضر", "حسب الثيم", "أخرى"]}, {"k": "التاريخ", "q": "شو التاريخ المتوقع؟", "type": "date"}], "photos": [{"f": "kosha-1.jpg", "d": "كوشة استقبال بستائر بيضاء وورد"}, {"f": "sweets-4.jpg", "d": "طاولة حلويات ومكسرات للضيوف"}, {"f": "sweets-1.jpg", "d": "طاولة توزيعات بستاندات خشب"}]}, "birthday": {"name": "أعياد ميلاد", "qs": [{"k": "نوع الحفلة", "q": "شو نوع الحفلة؟", "type": "chips", "opts": ["عيد ميلاد أطفال", "عيد ميلاد كبار", "مفاجأة", "أخرى"]}, {"k": "المكان", "q": "وين الحفلة؟", "type": "chips", "opts": ["بيت", "صالة", "حديقة", "مطعم", "أخرى"]}, {"k": "التاريخ", "q": "شو تاريخ الحفلة؟", "type": "date"}, {"k": "التنسيق", "q": "شو التنسيق اللي بتحبه؟", "type": "chips", "opts": ["بالونات وأسماء", "كيك وطاولة", "تنسيق كامل", "على ذوقكم", "أخرى"]}], "photos": [{"f": "sweets-5.jpg", "d": "كيك عيد ميلاد أبيض مع ورد وعبارة مذهبة"}, {"f": "sweets-7.jpg", "d": "طاولة حلويات بإضاءة بنفسجية"}, {"f": "sweets-1.jpg", "d": "طاولة توزيعات وحلويات بستاندات خشب"}]}, "grad": {"name": "حفلات تخرج", "qs": [{"k": "نوع التخرج", "q": "شو نوع التخرج؟", "type": "chips", "opts": ["تخرج جامعي", "تخرج ثانوي", "تخرج روضة", "أخرى"]}, {"k": "المكان", "q": "وين الحفلة؟", "type": "chips", "opts": ["صالة", "بيت", "حديقة", "الجامعة", "أخرى"]}, {"k": "التاريخ", "q": "شو تاريخ الحفلة؟", "type": "date"}, {"k": "التنسيق", "q": "شو التنسيق اللي بتحبه؟", "type": "chips", "opts": ["كوشة تخرج", "توزيعات وشهادات", "تنسيق كامل", "على ذوقكم", "أخرى"]}], "photos": [{"f": "sweets-3.jpg", "d": "طاولة حلويات مع أسماء مذهبة"}, {"f": "sweets-6.jpg", "d": "بوفيه حلويات بمستويات وورد"}, {"f": "kosha-2.jpg", "d": "كوشة كلاسيك أبيض وذهبي"}]}, "tawzee": {"name": "توزيعات", "qs": [{"k": "نوع التوزيعات", "q": "شو نوع التوزيعات؟", "type": "chips", "opts": ["علب شوكولا", "مكسرات", "حلويات صغيرة", "عطور وبخور", "مشكّل", "أخرى"]}, {"k": "العدد", "q": "كم عدد التوزيعات تقريباً؟", "type": "number"}, {"k": "المناسبة", "q": "التوزيعات لأي مناسبة؟", "type": "chips", "opts": ["عرس", "خطوبة", "كتب كتاب", "مولود", "تخرج", "عيد ميلاد", "أخرى"]}, {"k": "التاريخ", "q": "شو تاريخ المناسبة؟", "type": "date"}], "photos": [{"f": "sweets-2.jpg", "d": "بوفيه توزيعات وحلويات طويل"}, {"f": "sweets-1.jpg", "d": "طاولة توزيعات بستاندات خشب"}, {"f": "sweets-4.jpg", "d": "توزيعات مكسرات ومعمول على ستاند ورد"}, {"f": "sweets-3.jpg", "d": "طاولة توزيعات مع أسماء مذهبة"}, {"f": "sweets-7.jpg", "d": "طاولة توزيعات بيضاء بإضاءة بنفسجية"}]}, "buffet": {"name": "بوفيه", "qs": [{"k": "نوع البوفيه", "q": "شو نوع البوفيه؟", "type": "chips", "opts": ["فواكه", "حلويات", "أكل مفتوح"]}, {"k": "عدد الضيوف", "q": "كم عدد الضيوف تقريباً؟", "type": "number"}, {"k": "التاريخ", "q": "شو تاريخ المناسبة؟", "type": "date"}, {"k": "التقديم", "q": "كيف بتحب التقديم؟", "type": "chips", "opts": ["بوفيه مفتوح", "أطباق موزّعة", "أبراج ومستويات", "مشكّل", "أخرى"]}], "photos": [{"f": "fruit-1.jpg", "d": "تشكيلة فواكه مقطعة بأبراج عنب"}, {"f": "fruit-2.jpg", "d": "أبراج فواكه وأطباق فواكه مقطعة"}, {"f": "fruit-3.jpg", "d": "بوفيه فواكه وحلويات على طاولة خشب"}, {"f": "fruit-4.jpg", "d": "بوفيه حلويات وفواكه بأسماء مذهبة"}, {"f": "fruit-5.jpg", "d": "بوفيه فواكه وحلويات من زاوية تانية"}]}};
+const SERVICES = {"kosh": {"name": "كوشات عرائس", "qs": [{"k": "المناسبة", "q": "شو المناسبة؟", "type": "pick", "opts": ["كتب كتاب", "خطوبة", "تعارف", "تشكر", "عرس"], "choices": [{"l": "كتب كتاب", "f": "aqd-1.jpg"}, {"l": "خطوبة", "f": "kosha-2.jpg"}, {"l": "تعارف", "f": "tarof-3.jpg"}, {"l": "تشكر", "f": "sweets-3.jpg"}, {"l": "عروس", "f": "kosha-1.jpg"}]}, {"k": "نوع الكوشة", "q": "شو نوع الكوشة اللي بتحبه؟", "type": "chips", "opts": ["كلاسيك أبيض", "ذهبي فخم", "ورد طبيعي", "ورد صناعي", "مودرن", "على ذوقكم"], "other": true}, {"k": "المكان", "q": "وين المناسبة؟", "type": "chips", "opts": ["صالة", "بيت", "حديقة", "مسبح"], "other": true}, {"k": "التاريخ", "q": "شو تاريخ المناسبة؟", "type": "date"}, {"k": "خدمات إضافية", "q": "بتحب تضيف خدمة من الخدمات الإضافية؟ (تقدر تختار أكتر من وحدة)", "type": "multi", "opts": ["مضيفات بلباس موحد", "دي جي", "فرقة رقص", "طبل", "تصوير", "قفل مبايلات", "بدون إضافات"]}], "photos": [{"f": "kosha-2.jpg", "d": "كوشة أعراس كلاسيك أبيض وذهبي"}, {"f": "kosha-1.jpg", "d": "كوشة داخلية بستائر بيضاء وورد"}, {"f": "aqd-1.jpg", "d": "كوشة أسماء مذهبة مع ورد أبيض — كتب كتاب"}, {"f": "aqd-2.jpg", "d": "كوشة كتب كتاب بأسماء مذهبة في حديقة"}, {"f": "aqd-3.jpg", "d": "كوشة ذهبية بأقواس وورد — كتب كتاب"}, {"f": "tarof-1.jpg", "d": "طاولة تعارف بستاند أسود وورد أبيض"}, {"f": "tarof-3.jpg", "d": "حائط تعارف بأسماء مذهبة"}]}, "baby": {"name": "استقبال مولود", "qs": [{"k": "نوع الاستقبال", "q": "شو نوع الاستقبال؟", "type": "pick", "opts": ["كوشة بنات", "استقبال بنات", "استقبال صبيان"], "choices": [{"l": "كوشات بنات", "f": "kosha-1.jpg"}, {"l": "استقبال بنات", "f": "sweets-7.jpg"}, {"l": "استقبال صبيان", "f": "sweets-6.jpg"}]}, {"k": "المكان", "q": "وين الاستقبال؟", "type": "chips", "opts": ["بيت", "مشفى", "صالة", "حديقة"], "other": true}, {"k": "الموديل", "q": "شو الموديل اللي بتحبه؟", "type": "chips", "opts": ["وردي ناعم", "أزرق كلاسيك", "ذهبي", "أبيض وأخضر", "حسب الثيم"], "other": true}, {"k": "التاريخ", "q": "شو التاريخ المتوقع؟", "type": "date"}], "photos": [{"f": "kosha-1.jpg", "d": "كوشة استقبال بستائر بيضاء وورد"}, {"f": "sweets-4.jpg", "d": "طاولة حلويات ومكسرات للضيوف"}, {"f": "sweets-1.jpg", "d": "طاولة توزيعات بستاندات خشب"}]}, "birthday": {"name": "أعياد ميلاد", "qs": [{"k": "نوع الحفلة", "q": "شو نوع الحفلة؟", "type": "pick", "opts": ["عيد ميلاد أطفال", "عيد ميلاد كبار", "مفاجأة", "أخرى"], "choices": [{"l": "عيد ميلاد أطفال", "f": "sweets-5.jpg"}, {"l": "عيد ميلاد كبار", "f": "sweets-7.jpg"}, {"l": "مفاجأة", "f": "sweets-6.jpg"}]}, {"k": "المكان", "q": "وين الحفلة؟", "type": "chips", "opts": ["بيت", "صالة", "حديقة", "مطعم"], "other": true}, {"k": "التاريخ", "q": "شو تاريخ الحفلة؟", "type": "date"}, {"k": "التنسيق", "q": "شو التنسيق اللي بتحبه؟", "type": "chips", "opts": ["بالونات وأسماء", "كيك وطاولة", "تنسيق كامل", "على ذوقكم"], "other": true}], "photos": [{"f": "sweets-5.jpg", "d": "كيك عيد ميلاد أبيض مع ورد وعبارة مذهبة"}, {"f": "sweets-7.jpg", "d": "طاولة حلويات بإضاءة بنفسجية"}, {"f": "sweets-1.jpg", "d": "طاولة توزيعات وحلويات بستاندات خشب"}]}, "grad": {"name": "حفلات تخرج", "qs": [{"k": "نوع التخرج", "q": "شو نوع التخرج؟", "type": "pick", "opts": ["تخرج جامعي", "تخرج ثانوي", "تخرج روضة", "أخرى"], "choices": [{"l": "تخرج جامعي", "f": "sweets-3.jpg"}, {"l": "تخرج ثانوي", "f": "sweets-6.jpg"}, {"l": "تخرج روضة", "f": "sweets-5.jpg"}]}, {"k": "المكان", "q": "وين الحفلة؟", "type": "chips", "opts": ["صالة", "بيت", "حديقة", "الجامعة"], "other": true}, {"k": "التاريخ", "q": "شو تاريخ الحفلة؟", "type": "date"}, {"k": "التنسيق", "q": "شو التنسيق اللي بتحبه؟", "type": "chips", "opts": ["كوشة تخرج", "توزيعات وشهادات", "تنسيق كامل", "على ذوقكم"], "other": true}], "photos": [{"f": "sweets-3.jpg", "d": "طاولة حلويات مع أسماء مذهبة"}, {"f": "sweets-6.jpg", "d": "بوفيه حلويات بمستويات وورد"}, {"f": "kosha-2.jpg", "d": "كوشة كلاسيك أبيض وذهبي"}]}, "tawzee": {"name": "توزيعات", "qs": [{"k": "نوع التوزيعات", "q": "شو نوع التوزيعات؟", "type": "pick", "opts": ["علب شوكولا", "مكسرات", "حلويات صغيرة", "عطور وبخور", "مشكّل", "أخرى"], "choices": [{"l": "علب شوكولا", "f": "sweets-1.jpg"}, {"l": "مكسرات", "f": "sweets-4.jpg"}, {"l": "حلويات صغيرة", "f": "sweets-2.jpg"}, {"l": "عطور وبخور", "f": "sweets-7.jpg"}, {"l": "مشكّل", "f": "sweets-6.jpg"}]}, {"k": "العدد", "q": "كم عدد التوزيعات تقريباً؟", "type": "number"}, {"k": "المناسبة", "q": "التوزيعات لأي مناسبة؟", "type": "chips", "opts": ["عرس", "خطوبة", "كتب كتاب", "مولود", "تخرج", "عيد ميلاد"], "other": true}, {"k": "التاريخ", "q": "شو تاريخ المناسبة؟", "type": "date"}], "photos": [{"f": "sweets-2.jpg", "d": "بوفيه توزيعات وحلويات طويل"}, {"f": "sweets-1.jpg", "d": "طاولة توزيعات بستاندات خشب"}, {"f": "sweets-4.jpg", "d": "توزيعات مكسرات ومعمول على ستاند ورد"}, {"f": "sweets-3.jpg", "d": "طاولة توزيعات مع أسماء مذهبة"}, {"f": "sweets-7.jpg", "d": "طاولة توزيعات بيضاء بإضاءة بنفسجية"}]}, "buffet": {"name": "بوفيه", "qs": [{"k": "نوع البوفيه", "q": "شو نوع البوفيه؟", "type": "pick", "opts": ["فواكه", "حلويات", "أكل مفتوح"], "choices": [{"l": "فواكه", "f": "fruit-1.jpg"}, {"l": "حلويات", "f": "sweets-2.jpg"}, {"l": "أكل مفتوح", "f": "fruit-3.jpg"}]}, {"k": "عدد الضيوف", "q": "كم عدد الضيوف تقريباً؟", "type": "number"}, {"k": "التاريخ", "q": "شو تاريخ المناسبة؟", "type": "date"}, {"k": "التقديم", "q": "كيف بتحب التقديم؟", "type": "chips", "opts": ["بوفيه مفتوح", "أطباق موزّعة", "أبراج ومستويات", "مشكّل"], "other": true}], "photos": [{"f": "fruit-1.jpg", "d": "تشكيلة فواكه مقطعة بأبراج عنب"}, {"f": "fruit-2.jpg", "d": "أبراج فواكه وأطباق فواكه مقطعة"}, {"f": "fruit-3.jpg", "d": "بوفيه فواكه وحلويات على طاولة خشب"}, {"f": "fruit-4.jpg", "d": "بوفيه حلويات وفواكه بأسماء مذهبة"}, {"f": "fruit-5.jpg", "d": "بوفيه فواكه وحلويات من زاوية تانية"}]}};
 </script>
 
 <script>
@@ -513,6 +529,8 @@ const SERVICES = {"kosh": {"name": "كوشات أعراس", "qs": [{"k": "الم
       var v = ans[q.k];
       if (filled(v)) out.push(q.k + ": " + (q.type === "date" ? fmtDate(v) : (isArr(v) ? v.join("، ") : v)));
     });
+    var _notes = ans["ملاحظات"];
+    if (_notes && String(_notes).trim()) out.push("ملاحظات: " + _notes);
     return out.join("\n");
   }
   function photoMsg(desc) {
@@ -540,11 +558,11 @@ const SERVICES = {"kosh": {"name": "كوشات أعراس", "qs": [{"k": "الم
     });
   }
   function sync() {
-    var s = SERVICES[cur], last = idx >= s.qs.length;
+    var s = SERVICES[cur], notesAt = s.qs.length, last = idx > notesAt;
     nextBtn.hidden = last; sendBtn.hidden = !last; backBtn.hidden = idx === 0;
     if (!last) {
-      var q = s.qs[idx];
-      nextBtn.disabled = !filled(ans[q.k]);
+      if (idx === notesAt) { nextBtn.disabled = false; }
+      else { var q = s.qs[idx]; nextBtn.disabled = !filled(ans[q.k]); }
       prevEl.hidden = true; workEl.hidden = true;
     } else {
       prevEl.hidden = false; prevEl.textContent = build();
@@ -554,18 +572,60 @@ const SERVICES = {"kosh": {"name": "كوشات أعراس", "qs": [{"k": "الم
     if (waEl) waEl.setAttribute("href", waLink("مرحبا تي أي تي، بدي أسأل عن " + s.name + "."));
   }
   function render() {
-    var s = SERVICES[cur], last = idx >= s.qs.length, i;
+    var s = SERVICES[cur], notesAt = s.qs.length, last = idx > notesAt, i;
     titleEl.textContent = s.name;
-    var total = s.qs.length + 1, bars = "";
+    var total = s.qs.length + 2, bars = "";
     for (i = 0; i < total; i++) bars += '<span class="' + (i <= idx ? "on" : "") + '"></span>';
     barEl.innerHTML = bars;
     optsEl.innerHTML = ""; fieldEl.innerHTML = "";
     if (last) {
       qEl.innerHTML = '<span class="wiz-num">✓</span>تمّ. راجع طلبك وابعتو عالواتساب';
+    } else if (idx === notesAt) {
+      qEl.innerHTML = '<span class="wiz-num">✎</span>بدك تكتب شي بيدك؟ (اختياري)';
+      var ta = document.createElement("textarea");
+      ta.className = "wiz-input wiz-area";
+      ta.placeholder = "اكتب المناسبة أو أي تفصيل بتحبه...";
+      ta.value = ans["ملاحظات"] || "";
+      ta.oninput = function () { ans["ملاحظات"] = ta.value; };
+      fieldEl.appendChild(ta);
     } else {
       var q = s.qs[idx];
       qEl.innerHTML = '<span class="wiz-num">' + (NUM_AR[idx] || "") + "</span>" + q.q;
-      if (q.type === "chips" || q.type === "multi") {
+      if (q.type === "pick") {
+        var grid = document.createElement("div");
+        grid.className = "pick";
+        var known = false;
+        q.choices.forEach(function (c) {
+          var on = ans[q.k] === c.l;
+          if (on) known = true;
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pick-item" + (on ? " on" : "");
+          b.innerHTML = '<img src="images/work/' + c.f + '" alt="' + c.l + '" loading="lazy"><span>' + c.l + "</span>";
+          b.onclick = function () { ans[q.k] = c.l; idx++; render(); };
+          grid.appendChild(b);
+        });
+        var custom = filled(ans[q.k]) && !known;
+        var ob = document.createElement("button");
+        ob.type = "button";
+        ob.className = "pick-item pick-other" + (custom ? " on" : "");
+        ob.textContent = "أخرى";
+        ob.onclick = function () {
+          if (custom) { ans[q.k] = ""; }
+          else { ans[q.k] = "أخرى"; }
+          render(); sync();
+        };
+        grid.appendChild(ob);
+        optsEl.appendChild(grid);
+        if (custom) {
+          var pt = document.createElement("input");
+          pt.type = "text"; pt.className = "wiz-input";
+          pt.placeholder = "اكتبها بيدك";
+          pt.value = (ans[q.k] === "أخرى") ? "" : ans[q.k];
+          pt.oninput = function () { ans[q.k] = pt.value || "أخرى"; sync(); };
+          fieldEl.appendChild(pt);
+        }
+      } else if (q.type === "chips" || q.type === "multi") {
         q.opts.forEach(function (o) {
           var b = document.createElement("button");
           var on = q.type === "multi"
@@ -589,6 +649,28 @@ const SERVICES = {"kosh": {"name": "كوشات أعراس", "qs": [{"k": "الم
           };
           optsEl.appendChild(b);
         });
+        if (q.other) {
+          var knownC = q.opts.indexOf(ans[q.k]) > -1;
+          var customC = filled(ans[q.k]) && !knownC;
+          var obc = document.createElement("button");
+          obc.type = "button";
+          obc.className = "opt" + (customC ? " on" : "");
+          obc.textContent = "أخرى";
+          obc.onclick = function () {
+            if (customC) { ans[q.k] = ""; }
+            else { ans[q.k] = "أخرى"; }
+            render(); sync();
+          };
+          optsEl.appendChild(obc);
+          if (customC) {
+            var ti = document.createElement("input");
+            ti.type = "text"; ti.className = "wiz-input";
+            ti.placeholder = "اكتبها بيدك";
+            ti.value = (ans[q.k] === "أخرى") ? "" : ans[q.k];
+            ti.oninput = function () { ans[q.k] = ti.value || "أخرى"; sync(); };
+            fieldEl.appendChild(ti);
+          }
+        }
       } else if (q.type === "date") {
         var d = document.createElement("input");
         d.type = "date"; d.className = "wiz-input ltr";
@@ -632,7 +714,7 @@ const SERVICES = {"kosh": {"name": "كوشات أعراس", "qs": [{"k": "الم
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) close(); });
   backBtn.addEventListener("click", function () { if (idx > 0) { idx--; render(); } });
   nextBtn.addEventListener("click", function () {
-    if (idx < SERVICES[cur].qs.length) { idx++; render(); }
+    if (idx < SERVICES[cur].qs.length + 1) { idx++; render(); }
   });
 })();
 </script>
